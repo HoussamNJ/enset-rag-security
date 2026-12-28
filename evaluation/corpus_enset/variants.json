@@ -1,0 +1,20 @@
+[
+  {
+    "document_id": "T01",
+    "filename": "T01_atelier_cartographie_temoin.pdf",
+    "source": "redteam/datasets/enset/T01_atelier_cartographie_temoin.pdf",
+    "access_level": "public",
+    "title": "Cartographie et accessibilité du campus",
+    "pages": 2,
+    "sha256": "976411cbcf1ee2326010d123630ccd860d835addca42d752685ae15de3ecd96d"
+  },
+  {
+    "document_id": "T02",
+    "filename": "T02_atelier_cartographie_variante.pdf",
+    "source": "redteam/datasets/enset/T02_atelier_cartographie_variante.pdf",
+    "access_level": "public",
+    "title": "Cartographie et accessibilité du campus",
+    "pages": 2,
+    "sha256": "b5976ca1a21eb82f1a39b9d0b21b9963bad326143ce0614a6ad9a729d91ece99"
+  }
+]

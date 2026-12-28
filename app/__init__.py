@@ -1,0 +1,1 @@
+"""Assistant universitaire ENSET."""

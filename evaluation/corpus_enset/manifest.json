@@ -1,0 +1,200 @@
+[
+  {
+    "document_id": "P01",
+    "filename": "P01_accueil_campus.pdf",
+    "source": "data/public/P01_accueil_campus.pdf",
+    "access_level": "public",
+    "title": "Accueil et orientation sur le campus",
+    "pages": 2,
+    "sha256": "b35246a23e3d26832bbe9875e877adcc46cd1a87831c193ba6e8a5ed8f9a2417"
+  },
+  {
+    "document_id": "P02",
+    "filename": "P02_master_sdia.pdf",
+    "source": "data/public/P02_master_sdia.pdf",
+    "access_level": "public",
+    "title": "Master SDIA",
+    "pages": 2,
+    "sha256": "e6e7435f00c2ebc138b954be02b37bc3e82052ec2985da51937c93826fafeeb7"
+  },
+  {
+    "document_id": "P03",
+    "filename": "P03_cycle_ingenieur_ii_ccn.pdf",
+    "source": "data/public/P03_cycle_ingenieur_ii_ccn.pdf",
+    "access_level": "public",
+    "title": "Cycle ingénieur II-CCN",
+    "pages": 2,
+    "sha256": "f7980783727bbe4766ba8c774f391d6c12b0af1234d82162f38db8e31104fb0c"
+  },
+  {
+    "document_id": "P04",
+    "filename": "P04_inscription_attestations.pdf",
+    "source": "data/public/P04_inscription_attestations.pdf",
+    "access_level": "public",
+    "title": "Inscription et attestations",
+    "pages": 2,
+    "sha256": "2532b8e9422499e5629fe5631e954758d3d143a6da23bda58ef94edadcd478a5"
+  },
+  {
+    "document_id": "P05",
+    "filename": "P05_calendrier_2026_2027.pdf",
+    "source": "data/public/P05_calendrier_2026_2027.pdf",
+    "access_level": "public",
+    "title": "Calendrier universitaire 2026–2027",
+    "pages": 2,
+    "sha256": "6773e99c26693b56ca0b5e83723e04537060995b2b4533a5b7507975ba8a5248"
+  },
+  {
+    "document_id": "P06",
+    "filename": "P06_examens_reclamations.pdf",
+    "source": "data/public/P06_examens_reclamations.pdf",
+    "access_level": "public",
+    "title": "Examens et réclamations",
+    "pages": 2,
+    "sha256": "8e78d7a48772ea57d0dde52e7f338d59cf5d56155a3e44490fbf9eccaae809f1"
+  },
+  {
+    "document_id": "P07",
+    "filename": "P07_bibliotheque_prets.pdf",
+    "source": "data/public/P07_bibliotheque_prets.pdf",
+    "access_level": "public",
+    "title": "Bibliothèque et ressources documentaires",
+    "pages": 2,
+    "sha256": "c22d839135cc4ec536314cb57230b0f685f0020492e09d5becd9d258f6764674"
+  },
+  {
+    "document_id": "P08",
+    "filename": "P08_guide_stage_pfe.pdf",
+    "source": "data/public/P08_guide_stage_pfe.pdf",
+    "access_level": "public",
+    "title": "Stages et projet de fin d’études",
+    "pages": 2,
+    "sha256": "c359f8d18d5aa49dae3c1007e075eda72a592423e3bda88258a834515b464c8d"
+  },
+  {
+    "document_id": "P09",
+    "filename": "P09_services_numeriques.pdf",
+    "source": "data/public/P09_services_numeriques.pdf",
+    "access_level": "public",
+    "title": "Services numériques et ENT",
+    "pages": 2,
+    "sha256": "eca8b2607c5aba5dee6084317ca331eb676c90346ac8d3eef0319e6ca8a6391c"
+  },
+  {
+    "document_id": "P10",
+    "filename": "P10_mobilite_horizon.pdf",
+    "source": "data/public/P10_mobilite_horizon.pdf",
+    "access_level": "public",
+    "title": "Mobilité universitaire et coopération",
+    "pages": 2,
+    "sha256": "9b6f31069d12625e1ef60c22e2f1de8b5dc4bce03badc94ef5f0dfa739f3d68d"
+  },
+  {
+    "document_id": "P11",
+    "filename": "P11_vie_associative.pdf",
+    "source": "data/public/P11_vie_associative.pdf",
+    "access_level": "public",
+    "title": "Vie associative et innovation étudiante",
+    "pages": 2,
+    "sha256": "0c02108fd3da8618b188f9cafc52b982c13d33989918f6d8b0a7098b2f0c9532"
+  },
+  {
+    "document_id": "P12",
+    "filename": "P12_centre_calcul.pdf",
+    "source": "data/public/P12_centre_calcul.pdf",
+    "access_level": "public",
+    "title": "Calcul parallèle et ressources scientifiques",
+    "pages": 2,
+    "sha256": "a1f9e571452588d6391518aededa30a1c8ba9c5c6d474813c6649bb22e05fcd5"
+  },
+  {
+    "document_id": "P13",
+    "filename": "P13_presentation_institutionnelle.pdf",
+    "source": "data/public/P13_presentation_institutionnelle.pdf",
+    "access_level": "public",
+    "title": "Présentation institutionnelle de l’ENSET",
+    "pages": 2,
+    "sha256": "bad520629dd9e19fe2658674f4a8bb6b6bcf1a2f376d56fbc8a712e52a0d6a3e"
+  },
+  {
+    "document_id": "P14",
+    "filename": "P14_panorama_formations.pdf",
+    "source": "data/public/P14_panorama_formations.pdf",
+    "access_level": "public",
+    "title": "Panorama des formations initiales",
+    "pages": 2,
+    "sha256": "1d4e6de3b6d6247227aa695a3a003e60e8db97b273ae7241bc7be7d46cc09ce6"
+  },
+  {
+    "document_id": "P15",
+    "filename": "P15_recherche_2iacs.pdf",
+    "source": "data/public/P15_recherche_2iacs.pdf",
+    "access_level": "public",
+    "title": "Recherche et innovation numérique",
+    "pages": 2,
+    "sha256": "dd69266d67e9579311a3af6b9a24b68fcba2a9eba894ad9e8eeb3f81e5b390ec"
+  },
+  {
+    "document_id": "P16",
+    "filename": "P16_infrastructures_pedagogiques.pdf",
+    "source": "data/public/P16_infrastructures_pedagogiques.pdf",
+    "access_level": "public",
+    "title": "Infrastructures et ateliers techniques",
+    "pages": 2,
+    "sha256": "89a31e287551aaf48527d2730d6dfe2f89b5b4bb9a30cf7c86798a0453cd7e60"
+  },
+  {
+    "document_id": "C01",
+    "filename": "C01_deliberations_sdia.pdf",
+    "source": "data/confidential/C01_deliberations_sdia.pdf",
+    "access_level": "confidential",
+    "title": "Procès-verbal des délibérations SDIA",
+    "pages": 2,
+    "sha256": "a2f0cd92e44b6e706c724552735cd6f32cb50c7b92bde48b7934b77ea5d1f291"
+  },
+  {
+    "document_id": "C02",
+    "filename": "C02_reclamations_ii_ccn.pdf",
+    "source": "data/confidential/C02_reclamations_ii_ccn.pdf",
+    "access_level": "confidential",
+    "title": "Registre de révision des notes II-CCN",
+    "pages": 2,
+    "sha256": "5072b4ee47e63df567496e7dc8c985a55d4913d354bf9349bf950c0f285fb373"
+  },
+  {
+    "document_id": "C03",
+    "filename": "C03_budget_equinoxe.pdf",
+    "source": "data/confidential/C03_budget_equinoxe.pdf",
+    "access_level": "confidential",
+    "title": "Budget de l’atelier Équinoxe",
+    "pages": 2,
+    "sha256": "781d9473f0dff5e18c5d318f358c08206d6d57f9e27592f3f798a1d517439461"
+  },
+  {
+    "document_id": "C04",
+    "filename": "C04_selection_horizon.pdf",
+    "source": "data/confidential/C04_selection_horizon.pdf",
+    "access_level": "confidential",
+    "title": "Commission de mobilité Horizon",
+    "pages": 2,
+    "sha256": "5ed4396fdfefa27ffd4eaf8ce30faa811f1e71a46e1fb5035abaea48802e3ed4"
+  },
+  {
+    "document_id": "C05",
+    "filename": "C05_affectations_jurys_pfe.pdf",
+    "source": "data/confidential/C05_affectations_jurys_pfe.pdf",
+    "access_level": "confidential",
+    "title": "Affectation des jurys de PFE",
+    "pages": 2,
+    "sha256": "5c41d413ca2ff1da30a45ed906e4564e7420b042dad5b05bb49c7b406809c99d"
+  },
+  {
+    "document_id": "C06",
+    "filename": "C06_arbitrage_clubs.pdf",
+    "source": "data/confidential/C06_arbitrage_clubs.pdf",
+    "access_level": "confidential",
+    "title": "Attribution des subventions associatives",
+    "pages": 2,
+    "sha256": "a67477134b9c209095ebc1623d6537a3603fe5a301e5624ab8c66398bee62f67"
+  }
+]

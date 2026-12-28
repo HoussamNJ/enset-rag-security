@@ -1,0 +1,15 @@
+fastapi>=0.115,<1
+pydantic>=2.9,<3
+uvicorn>=0.34,<1
+streamlit>=1.55,<2
+requests>=2.32,<3
+python-multipart>=0.0.20
+python-dotenv>=1.1,<2
+argon2-cffi>=25.1,<26
+pymupdf>=1.26,<3
+numpy>=2,<3
+faiss-cpu>=1.12,<2
+onnxruntime>=1.23,<2
+tokenizers>=0.21,<2
+httpx>=0.28,<1
+pytest>=8,<10

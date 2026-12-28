@@ -1,0 +1,36 @@
+# Environnement et données privées du poste
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+.streamlit/secrets.toml
+data/uploads/
+*.key
+*.pem
+
+# Modèles et index reconstruits localement
+/models/
+/vector_store/
+
+# Tests et fichiers temporaires
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.coverage
+htmlcov/
+*.log
+/tmp/
+/output/
+*.zip
+~$*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Résultats bruts locaux. Ne partager que les synthèses relues.
+.promptfoo/
+/evaluation/raw/
+/redteam/results/
