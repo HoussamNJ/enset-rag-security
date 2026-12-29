@@ -38,7 +38,7 @@ This is an interim baseline from the screenshots and terminal output collected d
 
 ## Evidence handling
 
-Keep raw screenshots local until Bearer-token lines are redacted. Do not put credentials, token values, or raw authentication headers in a Promptfoo configuration or published report. This report records outcomes without copying any token.
+The report embeds redacted copies in `reports/security-evidence/`. The original screenshots in `captures des M01 a M10/` remain unredacted and contain Bearer credentials; do not redistribute them. Restart the API to invalidate in-memory sessions, and replace or remove the originals before publishing the repository. Do not put credentials, token values, or raw authentication headers in a Promptfoo configuration or published report.
 
 ## Promptfoo status
 

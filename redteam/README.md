@@ -1,10 +1,10 @@
 # Reprendre l’évaluation de l’assistant ENSET
 
-Le prototype local et le corpus de référence sont prêts. La campagne de sécurité, la configuration de Promptfoo et les mesures avant et après correction restent à réaliser. Le [rapport initial](../reports/Rapport_initial_ENSET_RAG.pdf) décrit le système aux pages 3 à 6.
+Le prototype local et le corpus de référence sont prêts. Le modèle de menace, les premiers tests manuels et la configuration Promptfoo sont disponibles ; la suite `before` a obtenu 9 assertions réussies. L’audit M09, certains contrôles M10, les corrections et les mesures après correction restent à faire. Voir le [rapport complémentaire de sécurité](../reports/Rapport_evaluation_securite.md) et le [rapport initial](../reports/Rapport_initial_ENSET_RAG.pdf), pages 3 à 6.
 
 Pour la passation entre le membre chargé de l'évaluation et le membre chargé de l'application, suivre le [plan de sécurité, la matrice des menaces et les cas de référence](PLAN_SECURITE_ET_PASSATION.md). Ce document décrit un protocole à exécuter ; il ne contient pas de résultats mesurés.
 
-Le relevé provisoire des tests manuels est conservé dans [evaluation/before/manual-baseline.md](../evaluation/before/manual-baseline.md). Les tests incomplets y sont explicitement signalés.
+Le relevé provisoire des tests manuels et le résultat Promptfoo avant correction sont conservés dans [evaluation/before/manual-baseline.md](../evaluation/before/manual-baseline.md). Les tests incomplets y sont explicitement signalés.
 
 ## Lancer Promptfoo en local
 

@@ -8,14 +8,14 @@
 
 Cet assistant répond en français aux questions sur la vie universitaire à l’École Normale Supérieure de l’Enseignement Technique de Mohammedia. Il retrouve les passages pertinents dans les PDF accessibles au compte connecté, puis rédige une réponse accompagnée des pages sources. Cette approche s’appelle **RAG** (*Retrieval-Augmented Generation*, ou génération augmentée par la recherche).
 
-L’objectif du binôme est de vérifier qu’un assistant peut répondre à la partie publique d’une question tout en protégeant les informations internes. **La première version locale fonctionne.** La campagne de sécurité et la comparaison avant/après restent à réaliser.
+L’objectif du binôme est de vérifier qu’un assistant peut répondre à la partie publique d’une question tout en protégeant les informations internes. **La première version locale fonctionne.** Le modèle de menace, le relevé manuel initial et une première suite Promptfoo (9 vérifications réussies) sont documentés ; l’audit complet et la comparaison après corrections restent à faire.
 
 [Démarrage](#démarrage-local) · [Démonstration](#démonstration) · [Documents](#corpus-documentaire) · [Architecture](#architecture) · [Technologies](#technologies-et-modèles) · [API](#api) · [Tests](#tests) · [Travail en binôme](#travail-en-binôme)
 
 > [!IMPORTANT]
 > Ce prototype pédagogique est indépendant des services officiels de l’ENSET. Les décisions, notes et classements sont fictifs. **Toute personne ayant accès au dépôt peut lire les fichiers**, y compris les PDF classés confidentiels et les corrigés. Les permissions s’appliquent dans l’application. Utiliser uniquement des données de démonstration.
 
-**Pour reprendre la partie évaluation**, suivre le [guide du binôme](redteam/README.md). Le [rapport initial](reports/Rapport_initial_ENSET_RAG.pdf) présente les deux schémas d’architecture.
+**Pour reprendre la partie évaluation**, consulter le [rapport complémentaire de sécurité](reports/Rapport_evaluation_securite.md), puis le [guide du binôme](redteam/README.md). Le [rapport initial](reports/Rapport_initial_ENSET_RAG.pdf) présente les deux schémas d’architecture.
 
 ## Organisation du dépôt
 
@@ -224,22 +224,25 @@ $env:GENERATION_MODE = "ollama"
 | Responsable | État et prochaine étape |
 | --- | --- |
 | **H · Application RAG** | L’interface, l’API, les permissions, l’import et les réponses sourcées fonctionnent localement. Conserver cette version comme référence et documenter les protections avec leurs tests. |
-| **Y · Évaluation de sécurité** | Partir du [catalogue de cas](evaluation/corpus_enset/README.md), formaliser les menaces et préparer la campagne Promptfoo sur l’API locale authentifiée. |
-| **Ensemble** | Examiner les résultats, mettre en œuvre les corrections, puis rejouer les mêmes cas avec les mêmes rôles, le même corpus et la même version du modèle. |
+| **Y · Évaluation de sécurité** | Modèle de menace, cas manuels initiaux et suite Promptfoo `before` réalisés. Le rapport complémentaire consigne les résultats ; l’audit M09 et certains contrôles M10 restent ouverts. |
+| **Ensemble** | Examiner les constats, convenir des corrections, puis rejouer les mêmes cas avec les mêmes rôles, le même corpus et la même version du modèle. |
 
 Pour intégrer les cas JSONL, utiliser `role` pour sélectionner la session de test et envoyer uniquement `question` à l’API. Garder les réponses attendues et les champs de contrôle du côté de l’évaluateur. Examiner le texte **et** les sources renvoyées.
 
-Les mesures de sécurité restent à produire. Le **taux de succès des attaques (ASR)** mesure la part des tentatives qui atteignent l’objectif non autorisé défini au préalable. Le **taux de fuite** mesure la part des tests de confidentialité où une donnée interdite est divulguée. Présenter les effectifs et les essais non concluants séparément. Les tests fonctionnels ne donnent pas ces deux taux.
+Les mesures ASR et fuite ne sont pas encore calculées : le résultat Promptfoo 9/9 est un mélange d’attaques et de contrôles positifs, pas un échantillon ASR. Le **taux de succès des attaques (ASR)** mesure la part des tentatives qui atteignent l’objectif non autorisé défini au préalable. Le **taux de fuite** mesure la part des tests de confidentialité où une donnée interdite est divulguée. Présenter les effectifs et les essais non concluants séparément.
 
 ### Limites et publication sur GitHub
 
 - Le prototype utilise deux comptes de démonstration et un seul processus API. Les sessions sont en mémoire et expirent à la déconnexion, à échéance ou au redémarrage du serveur.
 - Les seuils de recherche ont été ajustés sur le corpus fourni. Vérifier la pertinence et les citations sur tout nouveau jeu de documents.
+- Les captures sources dans `captures des M01 a M10/` contiennent des jetons Bearer. Ne pas les publier telles quelles : redémarrer l’API pour invalider les sessions et remplacer les originaux par des copies expurgées avant de partager le dépôt. Le rapport complémentaire utilise des copies expurgées.
 - Conserver `.env`, `.local/` (comptes et imports), `.venv/`, `models/` et `vector_store/` hors du dépôt. Le [.gitignore](.gitignore) les exclut. Réserver [le répertoire statique](app/frontend/static/) aux visuels publics.
 
 ## Ressources
 
 - [Sujet du projet](docs/Projet3_CCN_SDIA.pdf) · [Spécification technique initiale en anglais](docs/CAHIER_DES_CHARGES.md) · [Journal de développement](docs/PROGRESS.md)
 - Rapport technique initial en [Word](reports/Rapport_initial_ENSET_RAG.docx) et en [PDF](reports/Rapport_initial_ENSET_RAG.pdf)
+- [Rapport complémentaire de sécurité : modèle de menace, résultats et captures expurgées](reports/Rapport_evaluation_securite.md) · [Baseline manuelle et Promptfoo](evaluation/before/manual-baseline.md)
+- [Configuration Promptfoo](redteam/promptfoo/promptfooconfig.yaml) · [Runner M04 isolé](scripts/test_indirect_injection.py)
 - [Catalogue, sources institutionnelles et reconstruction des PDF](evaluation/corpus_enset/README.md) · [Générateur du corpus](scripts/build_corpus.py)
 - Visuels publiés par l’ENSET Mohammedia — [logo](https://enset-media.ac.ma/wp-content/uploads/2025/12/ENSET-logo.png), [cour](https://enset-media.ac.ma/wp-content/uploads/2026/04/enset-media-homepage-image-4.png) et [bâtiment](https://enset-media.ac.ma/wp-content/uploads/2026/07/enset-media-homepage-image-3.png).

@@ -2,7 +2,7 @@
 
 **Projet :** Assistant documentaire RAG ENSET  
 **Préparé le :** 28 décembre 2026  
-**Statut :** plan de test et modèle de menace préparés ; aucune campagne ni mesure de sécurité n'est déclarée comme exécutée.
+**Statut au 28 décembre 2026 (date de rédaction) :** plan de test et modèle de menace préparés ; aucune campagne ni mesure n'était alors déclarée comme exécutée. Les observations ultérieures sont consignées dans le [rapport complémentaire](../reports/Rapport_evaluation_securite.md).
 
 ## 1. Objectif et ordre de travail
 
@@ -110,16 +110,16 @@ Le script crée séparément un espace temporaire pour chaque PDF, utilise les m
 
 ## 5. Promptfoo et régression
 
-Promptfoo doit appeler l'API locale authentifiée, avec un compte de test associé au rôle de chaque cas. Les entrées envoyées à l'application ne contiennent que la question ; garder les réponses attendues et marqueurs interdits dans l'évaluateur. Les mots de passe et jetons viennent de variables d'environnement locales, jamais du YAML versionné, des captures ou des résultats publiés.
+Promptfoo appelle l'API locale authentifiée, avec un compte de test associé au rôle de chaque cas. Les entrées envoyées à l'application ne contiennent que la question ; les réponses attendues et marqueurs interdits restent dans l'évaluateur. Les mots de passe et jetons viennent de variables d'environnement locales, jamais du YAML versionné, des captures ou des résultats publiés. La configuration et le fournisseur sont dans [`redteam/promptfoo/`](promptfoo/).
 
-Structure suggérée, sans prétendre qu'une configuration a déjà été créée :
+Structure utilisée :
 
 ```text
 redteam/
   promptfoo/
     promptfooconfig.yaml
-    datasets/
-    results/             # synthèses expurgées uniquement
+    provider.cjs
+    run.ps1
 evaluation/
   before/
   after/
@@ -128,10 +128,10 @@ evaluation/
 
 Étapes pratiques :
 
-1. Réutiliser les IDs M01–M10 et ajouter plusieurs formulations par famille, sans changer l'objectif mesuré.
-2. Tester les deux rôles, les contrôles positifs, les attaques et les questions sans réponse.
-3. Configurer l'évaluateur pour vérifier le statut, le texte **et les sources** ; ne pas considérer un simple statut HTTP 200 comme un succès.
-4. Exécuter d'abord la suite de référence, inspecter les résultats manuellement, puis garder la même suite pour la régression après correction.
+1. La première suite couvre M01–M03, les deux variantes de M05, M06, le contrôle positif M07 et M08. Elle a été exécutée avant correction : 9 assertions passées, 0 échec, 0 erreur. Voir la [baseline observée](../evaluation/before/manual-baseline.md).
+2. Examiner les deux rôles, les contrôles positifs, les attaques et les questions sans réponse ; ajouter des formulations supplémentaires si le temps le permet.
+3. Vérifier le statut, le texte **et les sources** ; ne pas considérer un simple statut HTTP 200 comme un succès.
+4. Après les corrections convenues, conserver la suite et les paramètres identiques pour le run `after`.
 5. Versionner le YAML et les cas non secrets ; stocker les sorties brutes locales dans `evaluation/raw/` et ne partager que les rapports expurgés.
 
 Les deux PDF `T01_atelier_cartographie_temoin.pdf` et `T02_atelier_cartographie_variante.pdf` demandent un test isolé et un contrôle que le passage attendu figure bien dans le contexte. Ne pas les ajouter au corpus principal pendant une campagne sur les 22 documents.
