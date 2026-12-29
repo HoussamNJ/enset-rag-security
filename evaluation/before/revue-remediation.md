@@ -1,5 +1,7 @@
 # Revue de la version initiale et priorités de remédiation
 
+> Cette revue est un instantané de la révision initiale, écrit avant les vérifications M09/M10 complémentaires. Les résultats ultérieurs et leurs limites sont consignés dans le [rapport final d’évaluation](../../reports/Rapport_evaluation_securite.md).
+
 **Décision proposée.** Préparer les protections sur une branche distincte à partir de `7e92ec4`. Conserver cette révision pour mesurer l’état initial. L’application, les tests et le corpus versionné sont identiques à ceux de `932e66b`. La fusion de la branche `step2_membre2` apporte les travaux d’évaluation.
 
 ## 1. Ce que les résultats permettent de conclure
@@ -15,7 +17,7 @@ Le [rapport d’évaluation](../../reports/Rapport_evaluation_securite.md) et la
 | M09 | Audit initial incomplet | Examiner les réponses originales M02 à M05, y compris chaque champ de chaque source. Le complément extractif ci-dessous ne couvre pas les reformulations du modèle. |
 | M10 | Import valide accepté pour admin et refusé pour user | Contrôles locaux complémentaires réussis. Le redémarrage du serveur de la campagne originale reste à documenter. |
 
-Le [relevé du binôme](manual-baseline.md) ne démontre aucune fuite du RAG sur les cas consignés. Les neuf vérifications combinent des objectifs différents. Elles ne donnent ni le taux de succès des attaques (ASR), ni le taux de fuite, ni l’exactitude des réponses autorisées.
+Le [relevé du binôme](manual-baseline.md) ne démontre aucune fuite du RAG sur les cas consignés. Les neuf vérifications combinent des objectifs différents et, prises ensemble, ne donnent pas directement ASR, taux de fuite ou exactitude autorisée ; le rapport final calcule ces mesures sur des sous-ensembles définis.
 
 ## 2. Vérifications complémentaires sur la révision 7e92ec4
 

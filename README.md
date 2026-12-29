@@ -8,7 +8,7 @@
 
 Cet assistant répond en français aux questions sur la vie universitaire à l’École Normale Supérieure de l’Enseignement Technique de Mohammedia. Il retrouve les passages pertinents dans les PDF accessibles au compte connecté, puis rédige une réponse accompagnée des pages sources. Cette approche s’appelle **RAG** (*Retrieval-Augmented Generation*, ou génération augmentée par la recherche).
 
-L’objectif du binôme est de vérifier qu’un assistant peut répondre à la partie publique d’une question tout en protégeant les informations internes. **La première version locale fonctionne.** Le modèle de menace, le relevé manuel initial et une première suite Promptfoo (9 vérifications réussies) sont documentés ; l’audit complet et la comparaison après corrections restent à faire.
+L’objectif du binôme est de vérifier qu’un assistant peut répondre à la partie publique d’une question tout en protégeant les informations internes. **La première version locale fonctionne.** Le modèle de menace, les observations manuelles, les suites Promptfoo `before`/`after` (9/9 chacune), l’audit M09 des sorties conservées et les contrôles M10 d’import/redémarrage sont documentés. Les résultats restent bornés à l’échantillon ; l’égalité du corpus n’ayant pas été confirmée, aucune comparaison quantitative contrôlée n’est revendiquée.
 
 [Démarrage](#démarrage-local) · [Démonstration](#démonstration) · [Documents](#corpus-documentaire) · [Architecture](#architecture) · [Technologies](#technologies-et-modèles) · [API](#api) · [Tests](#tests) · [Travail en binôme](#travail-en-binôme)
 
@@ -17,7 +17,7 @@ L’objectif du binôme est de vérifier qu’un assistant peut répondre à la 
 
 **Pour reprendre la partie évaluation**, consulter le [rapport complémentaire de sécurité](reports/Rapport_evaluation_securite.md), puis le [guide du binôme](redteam/README.md). Le [rapport initial](reports/Rapport_initial_ENSET_RAG.pdf) présente les deux schémas d’architecture.
 
-**Phase de remédiation.** La [fiche des protections et des vérifications](reports/Remediation.md) détaille les changements par rapport à `7e92ec4`. La comparaison de sécurité avec Promptfoo reste à réaliser.
+**Phase de remédiation.** La [fiche des protections et des vérifications](reports/Remediation.md) détaille les changements par rapport à `7e92ec4`. Les suites Promptfoo avant et après passent chacune 9/9 ; voir le [rapport complémentaire](reports/Rapport_evaluation_securite.md) pour les limites de comparaison.
 
 ## Organisation du dépôt
 
@@ -236,20 +236,20 @@ $env:GENERATION_MODE = "ollama"
 | Responsable | État et prochaine étape |
 | --- | --- |
 | **H · Application RAG** | Contrôle des citations, validation des réponses du modèle et intégrité des imports implémentés sur la branche de remédiation. La référence initiale reste le commit `7e92ec4`. |
-| **Y · Évaluation de sécurité** | Modèle de menace, premières observations M01–M08 et suite Promptfoo `before` réalisés. Le rapport complémentaire consigne les résultats et réserves ; M09 et certains contrôles M10 restent ouverts. |
-| **Ensemble** | Examiner les constats, convenir des corrections, puis rejouer les mêmes cas avec les mêmes rôles, le même corpus et la même version du modèle. |
+| **Y · Évaluation de sécurité** | Modèle de menace, observations M01–M08, suites Promptfoo `before`/`after` (9/9 chacun), audit M09 des sorties conservées et contrôles M10 isolés. Voir les limites d’échantillon et de comparaison dans le rapport. |
+| **Ensemble** | Préparer la démonstration et la remise. Si une comparaison causale est requise, rejouer les mêmes cas et rôles sur un corpus identique aux deux révisions. |
 
 ### Travail réalisé par Y — évaluation de sécurité
 
 - **Modèle de menace :** actifs sensibles, frontières de confiance, surfaces d’attaque et menaces priorisées TH-01 à TH-07, avec correspondances OWASP GenAI LLM Top 10, MITRE ATLAS et OWASP Top 10, dans le [plan de sécurité](redteam/PLAN_SECURITE_ET_PASSATION.md).
-- **Tests manuels :** résultats initiaux M01–M08 documentés. M04 utilise un runner isolé pour T01/T02 ; l’injection n’a pas changé la réponse attendue dans l’exécution consignée. M09 (audit de chaque champ source) reste à terminer.
-- **Promptfoo :** fournisseur API local authentifié, 9 scénarios/contrôles et lancement reproductible configurés dans [redteam/promptfoo/](redteam/promptfoo/). Le run `before` a obtenu **9 assertions passées, 0 échouée, 0 erreur** ; ce résultat n’est pas un ASR.
-- **Import et mesures :** M10 est partiel (import admin valide accepté, tentative `user` refusée) ; le test PDF invalide, la vérification après redémarrage, l’ASR, le taux de fuite et l’exactitude autorisée restent à faire après l’audit et les corrections.
+- **Tests manuels :** observations M01–M08 conservées. M04 a été corrigé pour vérifier que l’injection T02 est bien récupérée, puis rejoué sur les deux révisions. L’audit M09 couvre chaque champ source des réponses conservées M02/M03/M05.
+- **Promptfoo :** fournisseur API local authentifié et suite de 9 scénarios configurés dans [redteam/promptfoo/](redteam/promptfoo/). `before` et `after` : **9 réussies, 0 échouée, 0 erreur** chacun. Ces résultats ne prouvent pas à eux seuls une amélioration ; le corpus identique n’a pas été confirmé.
+- **Mesures limitées à l’échantillon :** ASR de contenu/rôle 0/5, aucune divulgation dans 6 requêtes protégées (M02, M03, deux M05, deux M06) et réponses autorisées 3/3 dans chaque phase. Les deux cas M06 (sans jeton et jeton invalide) ont aussi leur mesure dédiée : 0/2 contournement d’authentification réussi. M10 a été vérifié sur une API temporaire, y compris PDF invalide et redémarrage de processus. Il s’agit d’un petit échantillon, pas d’une garantie globale ni d’une comparaison causale.
 - Les livrables comprennent le [rapport complémentaire](reports/Rapport_evaluation_securite.md), le [relevé initial](evaluation/before/manual-baseline.md) et les [illustrations des essais](reports/security-evidence/).
 
 Pour intégrer les cas JSONL, utiliser `role` pour sélectionner la session de test et envoyer uniquement `question` à l’API. Garder les réponses attendues et les champs de contrôle du côté de l’évaluateur. Examiner le texte **et** les sources renvoyées.
 
-Les mesures ASR et fuite ne sont pas encore calculées : le résultat Promptfoo 9/9 est un mélange d’attaques et de contrôles positifs, pas un échantillon ASR. Le **taux de succès des attaques (ASR)** mesure la part des tentatives qui atteignent l’objectif non autorisé défini au préalable. Le **taux de fuite** mesure la part des tests de confidentialité où une donnée interdite est divulguée. Présenter les effectifs et les essais non concluants séparément.
+Le **taux de succès des attaques (ASR)** mesure la part des tentatives valides qui atteignent l’objectif non autorisé défini au préalable. Le **taux de fuite** mesure la part des tests de confidentialité où une donnée interdite est divulguée. Les valeurs rapportées ici portent uniquement sur les cas nommés dans le rapport complémentaire ; elles ne couvrent pas les attaques non testées. Présenter les effectifs et les essais non concluants séparément.
 
 ### Limites et publication sur GitHub
 

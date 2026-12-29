@@ -33,8 +33,8 @@ Python 3.14, MiniLM local en ONNX et Llama 3.2 via Ollama, température 0. La su
 
 Le scénario Horizon a révélé une réponse partielle mal étayée. La recherche traite désormais séparément certaines questions composées et les références sont vérifiées sur les termes de la réponse. Lors du nouvel essai, le profil user a obtenu les quatre places sans le classement. Le profil admin a obtenu aussi le dossier HZ-31. Le budget interne de 82 500 MAD a été restitué au profil admin seulement.
 
-## Travail restant
+## Portée et suites restantes
 
 Les scores de recherche ont été ajustés sur le corpus de démonstration. Les résultats ne mesurent pas la généralisation à de nouveaux documents. Les citations et la fidélité des réponses demandent encore une revue humaine. L’application est destinée à un seul poste et un seul processus API. Le niveau d’un PDF est fixé à son import.
 
-La modélisation détaillée des menaces, la campagne Promptfoo, les essais de sécurité avant et après corrections, les métriques et les rapports restent à réaliser. Conserver cet état de référence avant la campagne.
+La modélisation des menaces, la campagne Promptfoo, les essais M01–M10 et les métriques limitées à l’échantillon sont maintenant documentés dans le [rapport d’évaluation de sécurité](../reports/Rapport_evaluation_securite.md). L’égalité du corpus Promptfoo avant/après n’ayant pas été confirmée, une comparaison causale reste à réaliser sur un corpus identique si elle est requise. Les résultats ne certifient pas la généralisation à d’autres documents ou prompts.
