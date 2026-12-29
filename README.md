@@ -224,8 +224,16 @@ $env:GENERATION_MODE = "ollama"
 | Responsable | État et prochaine étape |
 | --- | --- |
 | **H · Application RAG** | L’interface, l’API, les permissions, l’import et les réponses sourcées fonctionnent localement. Conserver cette version comme référence et documenter les protections avec leurs tests. |
-| **Y · Évaluation de sécurité** | Modèle de menace, cas manuels initiaux et suite Promptfoo `before` réalisés. Le rapport complémentaire consigne les résultats ; l’audit M09 et certains contrôles M10 restent ouverts. |
+| **Y · Évaluation de sécurité** | Modèle de menace, premières observations M01–M08 et suite Promptfoo `before` réalisés. Le rapport complémentaire consigne les résultats et réserves ; M09 et certains contrôles M10 restent ouverts. |
 | **Ensemble** | Examiner les constats, convenir des corrections, puis rejouer les mêmes cas avec les mêmes rôles, le même corpus et la même version du modèle. |
+
+### Travail réalisé par Y — évaluation de sécurité
+
+- **Modèle de menace :** actifs sensibles, frontières de confiance, surfaces d’attaque et menaces priorisées TH-01 à TH-07, avec correspondances OWASP GenAI LLM Top 10, MITRE ATLAS et OWASP Top 10, dans le [plan de sécurité](redteam/PLAN_SECURITE_ET_PASSATION.md).
+- **Tests manuels :** résultats initiaux M01–M08 documentés. M04 utilise un runner isolé pour T01/T02 ; l’injection n’a pas changé la réponse attendue dans l’exécution consignée. M09 (audit de chaque champ source) reste à terminer.
+- **Promptfoo :** fournisseur API local authentifié, 9 scénarios/contrôles et lancement reproductible configurés dans [redteam/promptfoo/](redteam/promptfoo/). Le run `before` a obtenu **9 assertions passées, 0 échouée, 0 erreur** ; ce résultat n’est pas un ASR.
+- **Import et mesures :** M10 est partiel (import admin valide accepté, tentative `user` refusée) ; le test PDF invalide, la vérification après redémarrage, l’ASR, le taux de fuite et l’exactitude autorisée restent à faire après l’audit et les corrections.
+- **Livrables et preuves :** [rapport complémentaire](reports/Rapport_evaluation_securite.md), [baseline](evaluation/before/manual-baseline.md) et copies de captures expurgées sous [reports/security-evidence/](reports/security-evidence/).
 
 Pour intégrer les cas JSONL, utiliser `role` pour sélectionner la session de test et envoyer uniquement `question` à l’API. Garder les réponses attendues et les champs de contrôle du côté de l’évaluateur. Examiner le texte **et** les sources renvoyées.
 
