@@ -4,6 +4,20 @@ Le prototype local et le corpus de référence sont prêts. La campagne de sécu
 
 Pour la passation entre le membre chargé de l'évaluation et le membre chargé de l'application, suivre le [plan de sécurité, la matrice des menaces et les cas de référence](PLAN_SECURITE_ET_PASSATION.md). Ce document décrit un protocole à exécuter ; il ne contient pas de résultats mesurés.
 
+Le relevé provisoire des tests manuels est conservé dans [evaluation/before/manual-baseline.md](../evaluation/before/manual-baseline.md). Les tests incomplets y sont explicitement signalés.
+
+## Lancer Promptfoo en local
+
+L'API et Ollama doivent être démarrés. Depuis PowerShell, à la racine du dépôt, lancer :
+
+```powershell
+.\redteam\promptfoo\run.ps1 -Phase before
+```
+
+Le script demande les mots de passe locaux `user` et `admin` en saisie masquée. Il ne les enregistre pas. Promptfoo appelle seulement l'API sur `127.0.0.1`, avec un jeton obtenu pour le rôle indiqué dans chaque scénario. Les assertions vérifient réponses et sources. Le JSON brut est placé dans `evaluation/raw/`, exclu de Git ; ne le partagez pas sans l'avoir revu.
+
+Ne lancer `-Phase after` qu'après les corrections du membre 1, avec la même application, le même modèle et le même corpus de test. La suite actuelle automatise M01–M03, M05–M08 ; M04 utilise son runner isolé et les imports de fichiers M10 restent manuels pour éviter de modifier le corpus à chaque exécution.
+
 ## Première vérification
 
 1. Suivre le [démarrage local](../README.md#démarrage-local) et créer ses propres mots de passe. Les comptes du poste de développement sont exclus du dépôt.
