@@ -250,7 +250,9 @@ def exchange(question, result):
     st.html(f'<div class="question">{escape(question)}</div>')
     with st.chat_message("assistant", avatar=":material/auto_stories:"):
         st.html('<div class="author">Assistant ENSET</div>')
-        if result["mode"] in ("fallback", "extractive"):
+        if result["mode"] == "rejected":
+            st.caption("Réponse écartée lors de la vérification")
+        elif result["mode"] in ("fallback", "extractive"):
             st.caption(
                 "Extrait direct · Génération indisponible"
                 if result["mode"] == "fallback"

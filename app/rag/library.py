@@ -15,6 +15,7 @@ import numpy as np
 from app.auth.sessions import ROLES
 from app.config import MANIFEST, ROOT
 from app.rag.ingestion import Passage, parse_pdf
+from app.rag.uploads import UploadStore
 
 STOP = frozenset(
     [
@@ -112,6 +113,7 @@ class Collection:
 
     def __init__(self, passages, embedder, cache):
         self.passages = passages
+        self.by_chunk = {p.chunk_id: p for p in passages}
         self.words = [terms(p.text) for p in passages]
         self.titles = [terms(p.doc.title + " " + p.doc.filename[:-4]) for p in passages]
         counts = Counter(word for words in self.words for word in words)
@@ -171,7 +173,7 @@ class Collection:
 class Library:
     def __init__(self, embedder, root: Path = ROOT, manifest: Path = MANIFEST):
         self.embedder = embedder
-        self.uploads = root / ".local/uploads"
+        self.upload_store = UploadStore(root)
         self.cache = root / "vector_store"
         self.cache.mkdir(exist_ok=True, parents=True)
         self.lock = RLock()
@@ -196,16 +198,23 @@ class Library:
             self.docs[doc.document_id] = doc
             groups[level].extend(parts)
         for level, parts in groups.items():
-            for file in sorted((self.uploads / level).glob("U*/*.pdf")):
-                doc, new = parse_pdf(
-                    file.read_bytes(), file.parent.name, file.name, level
-                )
+            for doc, new in self.upload_store.verified(level):
                 if doc.document_id in self.docs:
                     raise ValueError("Identifiant de document dupliqué.")
                 self.docs[doc.document_id] = doc
                 parts.extend(new)
             self.collections[level] = Collection(
                 parts, embedder, self.cache / f"{level}.npz"
+            )
+
+    def authorizes(self, role, passages):
+        """Check complete immutable passage records against the authorized index."""
+        with self.lock:
+            return all(
+                p.doc.access_level in ROLES[role]
+                and self.docs.get(p.doc.document_id) == p.doc
+                and self.collections[p.doc.access_level].by_chunk.get(p.chunk_id) == p
+                for p in passages
             )
 
     def visible(self, role):
@@ -240,11 +249,7 @@ class Library:
                 self.embedder,
                 self.cache / f"{level}.npz",
             )
-            folder = self.uploads / level / ident
-            folder.mkdir(parents=True)
-            tmp = folder / "upload.tmp"
-            tmp.write_bytes(raw)
-            tmp.replace(folder / name)
+            self.upload_store.save(doc, raw)
             self.collections[level] = collection
             self.docs[ident] = doc
         return doc

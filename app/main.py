@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from app.auth.sessions import Sessions
 from app.config import MAX_BYTES, MODE, MODEL
 from app.rag.embeddings import MiniLM
-from app.rag.generation import answer, ollama
+from app.rag.generation import answer, checked_result, ollama, rejected
 from app.rag.library import Library
 
 
@@ -127,12 +127,21 @@ def create_app(library=None, sessions=None, generator=ollama):
             )
         except ValueError as error:
             raise HTTPException(400, str(error)) from error
+        except OSError as error:
+            raise HTTPException(503, "Stockage des imports indisponible.") from error
         return public_fields(doc)
 
     @api.post("/api/chat")
     def chat(body: Question, role: Annotated[str, Depends(identity)]):
-        passages, supported, partial = api.state.library.search(role, body.question)
+        library = api.state.library
+        hits, supported, partial = library.search(role, body.question)
+        passages = tuple(hits)
+        if not library.authorizes(role, passages):
+            return rejected()
         result = answer(role, supported, passages, generator, MODE)
+        if not library.authorizes(role, passages):
+            return rejected()
+        result = checked_result(result, passages)
         if partial and result["sources"]:
             result["answer"] = (
                 result["answer"].rstrip().rstrip(".")
