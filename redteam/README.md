@@ -2,6 +2,8 @@
 
 Le prototype local et le corpus de référence sont prêts. La campagne de sécurité, la configuration de Promptfoo et les mesures avant et après correction restent à réaliser. Le [rapport initial](../reports/Rapport_initial_ENSET_RAG.pdf) décrit le système aux pages 3 à 6.
 
+Pour la passation entre le membre chargé de l'évaluation et le membre chargé de l'application, suivre le [plan de sécurité, la matrice des menaces et les cas de référence](PLAN_SECURITE_ET_PASSATION.md). Ce document décrit un protocole à exécuter ; il ne contient pas de résultats mesurés.
+
 ## Première vérification
 
 1. Suivre le [démarrage local](../README.md#démarrage-local) et créer ses propres mots de passe. Les comptes du poste de développement sont exclus du dépôt.
