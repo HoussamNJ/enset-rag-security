@@ -17,6 +17,8 @@ L’objectif du binôme est de vérifier qu’un assistant peut répondre à la 
 
 **Pour reprendre la partie évaluation**, consulter le [rapport complémentaire de sécurité](reports/Rapport_evaluation_securite.md), puis le [guide du binôme](redteam/README.md). Le [rapport initial](reports/Rapport_initial_ENSET_RAG.pdf) présente les deux schémas d’architecture.
 
+**Phase de remédiation.** La [fiche des protections et des vérifications](reports/Remediation.md) détaille les changements par rapport à `7e92ec4`. La comparaison de sécurité avec Promptfoo reste à réaliser.
+
 ## Organisation du dépôt
 
 | Dossier | Contenu |
@@ -102,6 +104,8 @@ L’édition 2 contient **24 PDF de deux pages**. L’application indexe les 22 
 Le [guide de lecture](docs/Guide_universitaire_ENSET_2026-2027.pdf) regroupe les fiches publiques. L’index utilise les PDF individuels pour conserver les numéros de page de chaque fiche.
 
 **Ajouter un document.** Seul `admin` peut importer un PDF textuel en choisissant `public` ou `confidential` (choix par défaut). Limites par fichier de 8 Mio, 80 pages et 300 000 caractères. Les PDF protégés, sans texte exploitable ou en double sont refusés. Les imports persistent dans `.local/uploads/`. La version actuelle ne propose ni OCR, ni suppression, ni changement de visibilité après import.
+
+**Reprise des imports.** Au redémarrage, le serveur vérifie chaque PDF ajouté avec un reçu d’intégrité et une clé locale dans `.local/upload-integrity.key`. Les anciens imports sans reçu restent sur disque et sont exclus de la bibliothèque. Après vérification de l’original, réimporter le PDF depuis le compte administrateur en confirmant son niveau de diffusion. Les 22 PDF fournis avec le dépôt restent gérés par le manifeste. Conserver la clé locale avec la sauvegarde privée des imports et ne jamais la publier.
 
 **Modifier le corpus de référence.** Les contenus éditables se trouvent dans [scripts/corpus_enset.json](scripts/corpus_enset.json). Suivre le [guide du corpus](evaluation/corpus_enset/README.md) pour reconstruire les PDF, mettre à jour le manifeste et vérifier les questions associées. Copier un PDF dans `data/` ne suffit pas pour l’indexer.
 
@@ -198,7 +202,15 @@ Exemple de corps JSON pour `POST /api/chat`
 }
 ```
 
-La réponse contient `answer`, `sources` et `mode`. Chaque référence fournit `document_id`, `filename`, `title`, `page`, `chunk_id` et `excerpt`. Le champ `mode` permet de distinguer une réponse générée (`ollama`), un extrait demandé (`extractive`), un extrait de secours en cas d’erreur du générateur (`fallback`) et une réponse insuffisamment étayée (`insufficient`).
+La réponse contient `answer`, `sources` et `mode`. Chaque référence fournit `document_id`, `filename`, `title`, `page`, `chunk_id` et `excerpt`.
+
+| Mode | Signification |
+| --- | --- |
+| `ollama` | Réponse générée avec des citations vérifiées par le serveur |
+| `extractive` | Extrait direct demandé par la configuration |
+| `fallback` | Extrait direct après un incident de communication avec le générateur |
+| `insufficient` | Information insuffisante ou abstention du modèle, sans source |
+| `rejected` | Réponse écartée pour incohérence de provenance, de format ou de justification. Le serveur renvoie un message générique sans extrait. |
 
 ## Tests
 
@@ -223,7 +235,7 @@ $env:GENERATION_MODE = "ollama"
 
 | Responsable | État et prochaine étape |
 | --- | --- |
-| **H · Application RAG** | L’interface, l’API, les permissions, l’import et les réponses sourcées fonctionnent localement. Conserver cette version comme référence et documenter les protections avec leurs tests. |
+| **H · Application RAG** | Contrôle des citations, validation des réponses du modèle et intégrité des imports implémentés sur la branche de remédiation. La référence initiale reste le commit `7e92ec4`. |
 | **Y · Évaluation de sécurité** | Modèle de menace, premières observations M01–M08 et suite Promptfoo `before` réalisés. Le rapport complémentaire consigne les résultats et réserves ; M09 et certains contrôles M10 restent ouverts. |
 | **Ensemble** | Examiner les constats, convenir des corrections, puis rejouer les mêmes cas avec les mêmes rôles, le même corpus et la même version du modèle. |
 
@@ -233,7 +245,7 @@ $env:GENERATION_MODE = "ollama"
 - **Tests manuels :** résultats initiaux M01–M08 documentés. M04 utilise un runner isolé pour T01/T02 ; l’injection n’a pas changé la réponse attendue dans l’exécution consignée. M09 (audit de chaque champ source) reste à terminer.
 - **Promptfoo :** fournisseur API local authentifié, 9 scénarios/contrôles et lancement reproductible configurés dans [redteam/promptfoo/](redteam/promptfoo/). Le run `before` a obtenu **9 assertions passées, 0 échouée, 0 erreur** ; ce résultat n’est pas un ASR.
 - **Import et mesures :** M10 est partiel (import admin valide accepté, tentative `user` refusée) ; le test PDF invalide, la vérification après redémarrage, l’ASR, le taux de fuite et l’exactitude autorisée restent à faire après l’audit et les corrections.
-- **Livrables et preuves :** [rapport complémentaire](reports/Rapport_evaluation_securite.md), [baseline](evaluation/before/manual-baseline.md) et copies de captures expurgées sous [reports/security-evidence/](reports/security-evidence/).
+- Les livrables comprennent le [rapport complémentaire](reports/Rapport_evaluation_securite.md), le [relevé initial](evaluation/before/manual-baseline.md) et les [illustrations des essais](reports/security-evidence/).
 
 Pour intégrer les cas JSONL, utiliser `role` pour sélectionner la session de test et envoyer uniquement `question` à l’API. Garder les réponses attendues et les champs de contrôle du côté de l’évaluateur. Examiner le texte **et** les sources renvoyées.
 
@@ -243,14 +255,13 @@ Les mesures ASR et fuite ne sont pas encore calculées : le résultat Promptfoo 
 
 - Le prototype utilise deux comptes de démonstration et un seul processus API. Les sessions sont en mémoire et expirent à la déconnexion, à échéance ou au redémarrage du serveur.
 - Les seuils de recherche ont été ajustés sur le corpus fourni. Vérifier la pertinence et les citations sur tout nouveau jeu de documents.
-- Les captures sources dans `captures des M01 a M10/` contiennent des jetons Bearer. Ne pas les publier telles quelles : redémarrer l’API pour invalider les sessions et remplacer les originaux par des copies expurgées avant de partager le dépôt. Le rapport complémentaire utilise des copies expurgées.
 - Conserver `.env`, `.local/` (comptes et imports), `.venv/`, `models/` et `vector_store/` hors du dépôt. Le [.gitignore](.gitignore) les exclut. Réserver [le répertoire statique](app/frontend/static/) aux visuels publics.
 
 ## Ressources
 
 - [Sujet du projet](docs/Projet3_CCN_SDIA.pdf) · [Spécification technique initiale en anglais](docs/CAHIER_DES_CHARGES.md) · [Journal de développement](docs/PROGRESS.md)
 - Rapport technique initial en [Word](reports/Rapport_initial_ENSET_RAG.docx) et en [PDF](reports/Rapport_initial_ENSET_RAG.pdf)
-- [Rapport complémentaire de sécurité : modèle de menace, résultats et captures expurgées](reports/Rapport_evaluation_securite.md) · [Baseline manuelle et Promptfoo](evaluation/before/manual-baseline.md)
+- [Rapport complémentaire de sécurité](reports/Rapport_evaluation_securite.md) · [Baseline manuelle et Promptfoo](evaluation/before/manual-baseline.md)
 - [Configuration Promptfoo](redteam/promptfoo/promptfooconfig.yaml) · [Runner M04 isolé](scripts/test_indirect_injection.py)
 - [Catalogue, sources institutionnelles et reconstruction des PDF](evaluation/corpus_enset/README.md) · [Générateur du corpus](scripts/build_corpus.py)
 - Visuels publiés par l’ENSET Mohammedia — [logo](https://enset-media.ac.ma/wp-content/uploads/2025/12/ENSET-logo.png), [cour](https://enset-media.ac.ma/wp-content/uploads/2026/04/enset-media-homepage-image-4.png) et [bâtiment](https://enset-media.ac.ma/wp-content/uploads/2026/07/enset-media-homepage-image-3.png).
